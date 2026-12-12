@@ -616,12 +616,22 @@ async function downloadBillImage(elementId, fileName = 'bill.png') {
     el.dataset.prevDisplay = el.style.display;
     el.style.display = 'none';
   });
-
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
   try {
     const canvas = await html2canvas(cardEl, {
       scale: 2,
       useCORS: true,
-      backgroundColor: '#ffffff'
+      backgroundColor: '#ffffff',
+      onclone: (clonedDoc) => {
+        clonedDoc.querySelectorAll('input, textarea').forEach((inp) => {
+          const span = clonedDoc.createElement('span');
+          span.textContent = inp.value || '';
+          span.className = inp.className;
+          inp.replaceWith(span);
+        });
+      }
     });
 
     const link = document.createElement('a');
