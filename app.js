@@ -424,8 +424,8 @@ function renderSlipTab() {
   document.getElementById('slip-net-pay').textContent = '฿' + formatNum(netPay);
 
   const slipRows = [
-    { label: 'ค่าแรง', key: 'wage', val: base.wage, editable: true, note: 'ฐานเงินเดือน / ค่าแรงประจำเดือน (แก้ไขได้)' },
-    { label: 'เบี้ยขยัน', key: 'diligence', val: base.diligence, editable: true, note: 'กรอกยอดเบี้ยขยันประจำเดือน' },
+    { label: 'ค่าแรง', key: 'wage', val: base.wage, editable: false, note: 'ฐานเงินเดือน / ค่าแรงประจำเดือน (แก้ไขได้)' },
+    { label: 'เบี้ยขยัน', key: 'diligence', val: base.diligence, editable: false, note: 'กรอกยอดเบี้ยขยันประจำเดือน' },
     { label: 'ค่ากะ', val: workCalc.shift, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.shift} วัน × ${appState.workRates.shift} บ.)` },
     { label: 'ค่ากล้อง', val: workCalc.camera, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.camera} วัน × ${appState.workRates.camera} บ.)` },
     { label: 'OT 1.5', val: workCalc.ot15, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.ot15} ชม. × ${appState.workRates.ot15} บ.)` },
@@ -433,8 +433,8 @@ function renderSlipTab() {
     { label: 'OT 2', val: workCalc.ot2, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.ot2} ชม. × ${appState.workRates.ot2} บ.)` },
     { label: 'OT 3', val: workCalc.ot3, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.ot3} ชม. × ${appState.workRates.ot3} บ.)` },
     { label: 'BONUS', key: 'bonus', val: base.bonus, editable: true, note: 'โบนัสพิเศษ (ถ้ามี)' },
-    { label: 'กองทุน (รายการหัก)', key: 'fund', val: base.fund, editable: true, isDeduct: true, note: 'หักเงินกองทุนสำรองเลี้ยงชีพ' },
-    { label: 'ประกันสังคม (รายการหัก)', key: 'sso', val: base.sso, editable: true, isDeduct: true, note: 'หักประกันสังคมประจำเดือน' },
+    { label: 'กองทุน (รายการหัก)', key: 'fund', val: base.fund, editable: false, isDeduct: true, note: 'หักเงินกองทุนสำรองเลี้ยงชีพ' },
+    { label: 'ประกันสังคม (รายการหัก)', key: 'sso', val: base.sso, editable: false, isDeduct: true, note: 'หักประกันสังคมประจำเดือน' },
   ];
 
   const tbody = document.getElementById('slip-tbody');
@@ -555,7 +555,7 @@ function renderBillsTab() {
             onclick="downloadBillImage('bill-card-${periodKey}-${bIdx}', 'บิล-${bIdx + 1}-${periodKey}.png')"
             class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
           >
-            บันทึกภาพ
+            Download 
           </button>
         </div>
       </div>
@@ -1013,7 +1013,7 @@ function renderWorkTab() {
         <td class="py-2 px-3 font-bold text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-200">${r.label}</td>
         ${cols.map((c, idx) => `
           <td class="p-0 border-r border-slate-200/70 ${c.isSunday ? 'bg-rose-50/60' : ''}">
-            <input type="text" value="${arr[idx]}" onchange="updateWorkCell('${periodKey}', '${r.key}', ${idx}, this.value)"
+            <input type="text" inputmode="decimal" value="${arr[idx]}" oninput=this.value=this.value.replace(/[^0-9]/g, ").replace(/(\..*)\./g, '$1')" onchange="updateWorkCell('${periodKey}', '${r.key}', ${idx}, this.value)"
               class="cell-input w-full h-8 text-center font-semibold text-slate-800 bg-transparent">
           </td>
         `).join('')}
