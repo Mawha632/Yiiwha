@@ -425,7 +425,7 @@ function renderSlipTab() {
 
   const slipRows = [
     { label: 'ค่าแรง', key: 'wage', val: base.wage, editable: false, note: 'ฐานเงินเดือน / ค่าแรงประจำเดือน (แก้ไขได้)' },
-    { label: 'เบี้ยขยัน', key: 'diligence', val: base.diligence, editable: false, note: 'กรอกยอดเบี้ยขยันประจำเดือน' },
+    { label: 'เบี้ยขยัน', key: 'diligence', val: base.diligence, editable: true, note: 'กรอกยอดเบี้ยขยันประจำเดือน' },
     { label: 'ค่ากะ', val: workCalc.shift, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.shift} วัน × ${appState.workRates.shift} บ.)` },
     { label: 'ค่ากล้อง', val: workCalc.camera, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.camera} วัน × ${appState.workRates.camera} บ.)` },
     { label: 'OT 1.5', val: workCalc.ot15, editable: false, note: `สูตร: รวมตารางทำงาน (${workCalc.counts.ot15} ชม. × ${appState.workRates.ot15} บ.)` },
